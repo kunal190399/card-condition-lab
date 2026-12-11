@@ -92,13 +92,13 @@ def yolo(args):
     detector = YOLO(args.weights)
     if args.action == "train-yolo":
         detector.train(data=str(args.dataset.resolve()), epochs=args.epochs, imgsz=args.imgsz,
-                       batch=args.batch, device=args.device, workers=0, project="runs",
+                       batch=args.batch, device=args.device, workers=0, project=str(Path("runs").resolve()),
                        name="defects", seed=81, plots=True,
                        hsv_h=.01, hsv_s=.3, hsv_v=.2)
     else:
         metrics = detector.val(data=str(args.dataset.resolve()), imgsz=args.imgsz,
                                batch=args.batch, device=args.device, workers=0,
-                               project="runs", name="defects-eval", plots=True)
+                               project=str(Path("runs").resolve()), name="defects-eval", plots=True)
         per_class = {detector.names[int(index)]: float(recall)
                      for index, recall in zip(metrics.box.ap_class_index, metrics.box.r)}
         print(json.dumps({"mAP50": float(metrics.box.map50), "mAP50_95": float(metrics.box.map),
